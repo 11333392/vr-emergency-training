@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VR Emergency Response Training – Phase 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #22c55e;
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .danger {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .info {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HOME SCREEN -->
+    <div id="home">
+        <h1>VR Emergency Response Training</h1>
+        <p>Phase 1 Prototype – Design & Interaction</p>
+        <button onclick="showMenu()">Start Training</button>
+    </div>
+
+    <!-- SCENARIO MENU -->
+    <div id="menu" class="hidden">
+        <h2>Select Emergency Scenario</h2>
+        <button onclick="startFire()">🔥 Fire Emergency</button>
+        <button onclick="startMedical()">🫀 Medical Emergency</button>
+        <br><br>
+        <button class="danger" onclick="goHome()">Exit</button>
+    </div>
+
+    <!-- FIRE SCENARIO -->
+    <div id="fire" class="hidden">
+        <h2>🔥 Fire Emergency</h2>
+        <p class="info">You see a fire inside a building.</p>
+        <p>What will you do?</p>
+        <button onclick="fireSuccess()">Use Fire Extinguisher</button>
+        <button class="danger" onclick="fireFail()">Ignore Fire</button>
+    </div>
+
+    <!-- MEDICAL SCENARIO -->
+    <div id="medical" class="hidden">
+        <h2>🫀 Medical Emergency</h2>
+        <p class="info">A victim has collapsed and is unconscious.</p>
+        <p>What will you do?</p>
+        <button onclick="medicalSuccess()">Perform CPR</button>
+        <button class="danger" onclick="medicalFail()">Walk Away</button>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result" class="hidden">
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <button onclick="showMenu()">Back to Menu</button>
+    </div>
+
+</div>
+
+<script>
+    function hideAll() {
+        document.getElementById("home").classList.add("hidden");
+        document.getElementById("menu").classList.add("hidden");
+        document.getElementById("fire").classList.add("hidden");
+        document.getElementById("medical").classList.add("hidden");
+        document.getElementById("result").classList.add("hidden");
+    }
+
+    function showMenu() {
+        hideAll();
+        document.getElementById("menu").classList.remove("hidden");
+    }
+
+    function goHome() {
+        hideAll();
+        document.getElementById("home").classList.remove("hidden");
+    }
+
+    function startFire() {
+        hideAll();
+        document.getElementById("fire").classList.remove("hidden");
+    }
+
+    function startMedical() {
+        hideAll();
+        document.getElementById("medical").classList.remove("hidden");
+    }
+
+    function fireSuccess() {
+        hideAll();
+        document.getElementById("result").classList.remove("hidden");
+        document.getElementById("resultTitle").innerText = "SUCCESS";
+        document.getElementById("resultText").innerText =
+            "You used the fire extinguisher correctly. Fire was controlled safely.";
+    }
+
+    function fireFail() {
+        hideAll();
+        document.getElementById("result").classList.remove("hidden");
+        document.getElementById("resultTitle").innerText = "FAILURE";
+        document.getElementById("resultText").innerText =
+            "Fire spread due to wrong decision. Emergency response failed.";
+    }
+
+    function medicalSuccess() {
+        hideAll();
+        document.getElementById("result").classList.remove("hidden");
+        document.getElementById("resultTitle").innerText = "SUCCESS";
+        document.getElementById("resultText").innerText =
+            "You performed CPR correctly. Victim is now stable.";
+    }
+
+    function medicalFail() {
+        hideAll();
+        document.getElementById("result").classList.remove("hidden");
+        document.getElementById("resultTitle").innerText = "FAILURE";
+        document.getElementById("resultText").innerText =
+            "Victim condition worsened due to lack of response.";
+    }
+</script>
+
+</body>
+</html>
